@@ -1,0 +1,12 @@
+<ion-item lines="none" class="language-item" [button]="false">
+  <ion-select
+    interface="popover"
+    [value]="i18n.currentLanguage"
+    (ionChange)="onLanguageChange($any($event.detail.value))"
+    class="language-select"
+  >
+    <ion-select-option *ngFor="let lang of i18n.languages" [value]="lang.code">
+      {{ lang.label }}
+    </ion-select-option>
+  </ion-select>
+</ion-item>

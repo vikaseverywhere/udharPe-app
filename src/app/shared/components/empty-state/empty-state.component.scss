@@ -1,0 +1,25 @@
+.empty-wrap {
+  text-align: center;
+  padding: 28px 16px;
+  border-radius: 18px;
+  background: #fff8f2;
+  border: 1px dashed #ffc9a3;
+
+  ion-icon {
+    font-size: 34px;
+    color: #ff7a1a;
+  }
+
+  h3 {
+    margin: 10px 0 6px;
+    color: #3f2b1c;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: #83614a;
+    font-size: 15px;
+  }
+}

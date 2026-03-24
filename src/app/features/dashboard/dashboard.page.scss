@@ -1,0 +1,248 @@
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.fancy-toolbar {
+  --min-height: 118px;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  transition: all 0.22s ease;
+}
+
+.route-dashboard-toolbar {
+  --background: linear-gradient(135deg, #f7f3e9 0%, #ece7d8 48%, #e3dfd1 100%);
+  --color: #2f2b23;
+  border-bottom: 1px solid rgba(71, 64, 45, 0.16);
+  box-shadow: 0 10px 24px rgba(51, 45, 31, 0.12);
+}
+
+.page-header.compact .fancy-toolbar {
+  --min-height: 84px;
+}
+
+.toolbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.brand-home-btn {
+  margin: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+  --color: #2f2b23;
+  text-transform: none;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+  padding: 6px 10px;
+}
+
+.toolbar-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-left: 8px;
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #2b2417;
+  letter-spacing: 0.02em;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: rgba(66, 55, 35, 0.78);
+}
+
+.page-header.compact .brand-subtitle {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme-button {
+  --color: #3f3523;
+}
+
+.stats-strip {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0 4px;
+  transition: all 0.22s ease;
+}
+
+.stats-strip.compact {
+  padding-top: 6px;
+}
+
+.stat-pill {
+  min-width: 120px;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(113, 96, 63, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  backdrop-filter: blur(4px);
+}
+
+.accent-pill {
+  background: rgba(251, 191, 36, 0.2);
+}
+
+.pill-label {
+  font-size: 11px;
+  color: rgba(65, 55, 36, 0.82);
+  white-space: nowrap;
+}
+
+.pill-value {
+  font-size: 13px;
+  font-weight: 800;
+  color: #2b2417;
+}
+
+.dashboard-container {
+  padding: 18px 16px 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.brand-panel {
+  border-radius: 20px;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.92), rgba(244, 247, 252, 0.82));
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 18px 28px rgba(15, 23, 42, 0.08);
+}
+
+.brand-logo {
+  width: 100%;
+  display: block;
+}
+
+.stat-card {
+  margin-bottom: 16px;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.stat-card ion-card-content {
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1f2937;
+}
+
+.stat-value.balance {
+  color: #c2410c;
+}
+
+.action-section {
+  margin: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-btn {
+  --border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 16px;
+  height: auto;
+}
+
+.info-card {
+  margin-top: 24px;
+  background-color: rgba(255, 255, 255, 0.82);
+  border-radius: 14px;
+}
+
+.info-text {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+}
+
+:host-context(body.app-dark) .brand-panel,
+:host-context(body.app-dark) .info-card {
+  background: rgba(15, 23, 42, 0.78);
+}
+
+:host-context(body.app-dark) .route-dashboard-toolbar {
+  --background: linear-gradient(135deg, #1f2937 0%, #334155 100%);
+  --color: #f8fafc;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+:host-context(body.app-dark) .brand-title,
+:host-context(body.app-dark) .brand-subtitle,
+:host-context(body.app-dark) .theme-button,
+:host-context(body.app-dark) .pill-label,
+:host-context(body.app-dark) .pill-value {
+  color: #e5e7eb;
+}
+
+:host-context(body.app-dark) .stat-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+:host-context(body.app-dark) .stat-label,
+:host-context(body.app-dark) .info-text,
+:host-context(body.app-dark) .stat-value {
+  color: #e5e7eb;
+}
+
+@media (max-width: 640px) {
+  .stats-strip {
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  .stat-pill {
+    min-width: 148px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 18px;
+  }
+}

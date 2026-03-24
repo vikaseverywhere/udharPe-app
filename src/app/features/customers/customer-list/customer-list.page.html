@@ -1,0 +1,284 @@
+<ion-header [translucent]="true" class="page-header route-customers" [class.compact]="isHeaderCompact">
+  <ion-toolbar class="fancy-toolbar route-customers-toolbar">
+    <div class="toolbar-content">
+      <ion-button fill="clear" class="brand-home-btn" [routerLink]="['/dashboard']">
+        <img src="assets/branding/udharpe-mark.svg" alt="Udha₹Pe" class="toolbar-logo" />
+        <div class="brand-copy">
+          <div class="brand-title">{{ 'customers.title' | t }}</div>
+          <div class="brand-subtitle">Customer ledger overview</div>
+        </div>
+      </ion-button>
+
+      <div class="header-actions">
+        <ion-button fill="clear" class="theme-button" (click)="theme.toggleTheme()" [title]="'theme.toggle' | t">
+          <ion-icon [name]="theme.isDark() ? 'sunny-outline' : 'moon-outline'"></ion-icon>
+        </ion-button>
+        <app-language-picker></app-language-picker>
+      </div>
+    </div>
+
+    <div class="stats-strip" [class.compact]="isHeaderCompact">
+      <div class="stat-pill">
+        <span class="pill-label">{{ 'dashboard.totalCustomers' | t }}</span>
+        <span class="pill-value">{{ totalCustomers }}</span>
+      </div>
+      <div class="stat-pill accent-pill">
+        <span class="pill-label">{{ 'dashboard.totalUdhar' | t }}</span>
+        <span class="pill-value">{{ totalUdhar | inrCurrency }}</span>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" [scrollEvents]="true" (ionScroll)="onContentScroll($event)">
+
+  <div class="customer-list-container">
+    <ion-searchbar
+      [value]="searchText"
+      (ionInput)="onSearchInput($event)"
+      [placeholder]="'customers.search' | t"
+      class="search-bar"
+    ></ion-searchbar>
+
+    <ion-button
+      (click)="openAddModal()"
+      expand="block"
+      size="large"
+      color="success"
+      class="add-btn"
+    >
+      <ion-icon slot="start" name="add-outline"></ion-icon>
+      {{ 'customers.add' | t }}
+    </ion-button>
+
+    <div *ngIf="filteredCustomers.length > 0; else emptyState" class="customers-list">
+      <ion-card
+        *ngFor="let customer of filteredCustomers"
+        class="customer-card"
+        (click)="onCardClick(customer)"
+      >
+        <ion-card-content>
+          <div class="card-header">
+            <div class="customer-info">
+              <ion-avatar class="customer-avatar" *ngIf="customer.photoDataUrl; else defaultAvatar">
+                <img [src]="customer.photoDataUrl" [alt]="customer.name" />
+              </ion-avatar>
+              <ng-template #defaultAvatar>
+                <div class="customer-avatar fallback-avatar">{{ customer.name.charAt(0) }}</div>
+              </ng-template>
+              <div class="customer-name">{{ customer.name }}</div>
+            </div>
+            <div class="customer-balance" [ngClass]="{ 'balance-positive': customer.balance <= 0 }">
+              {{ customer.balance | inrCurrency }}
+            </div>
+          </div>
+
+          <div class="card-details">
+            <div *ngIf="customer.mobile" class="customer-mobile">
+              <ion-icon name="call-outline"></ion-icon>
+              {{ customer.mobile }}
+            </div>
+
+            <div class="last-transaction">
+              <ion-icon name="time-outline"></ion-icon>
+              <span>{{ formatLastTransaction(customer.lastTransaction) }}</span>
+            </div>
+          </div>
+
+          <div class="card-actions" (click)="stopPropagation($event)">
+            <ion-button
+              fill="solid"
+              size="small"
+              color="warning"
+              (click)="openTransactionModal(customer, 'CREDIT')"
+              class="quick-action-btn"
+            >
+              {{ 'transactions.credit' | t }}
+            </ion-button>
+            <ion-button
+              fill="solid"
+              size="small"
+              color="success"
+              (click)="openTransactionModal(customer, 'PAYMENT')"
+              class="quick-action-btn"
+            >
+              {{ 'transactions.payment' | t }}
+            </ion-button>
+            <ion-button
+              fill="outline"
+              size="small"
+              color="danger"
+              (click)="deleteCustomer($event, customer)"
+              class="action-btn"
+            >
+              <ion-icon slot="start" name="trash-outline"></ion-icon>
+              {{ 'customers.delete' | t }}
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <ng-template #emptyState>
+      <app-empty-state
+        [title]="t('customers.emptyTitle')"
+        [subtitle]="t('customers.emptySubtitle')"
+      ></app-empty-state>
+    </ng-template>
+  </div>
+
+  <ion-modal [isOpen]="isAddModalOpen" (willDismiss)="closeAddModal()">
+    <ng-template>
+      <ion-header [translucent]="true">
+        <ion-toolbar>
+          <ion-title>{{ 'customers.add' | t }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeAddModal()">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content>
+        <form [formGroup]="addForm" class="form-container">
+          <ion-item class="form-item">
+            <ion-label position="stacked">{{ 'customers.name' | t }}</ion-label>
+            <ion-input type="text" formControlName="name"></ion-input>
+          </ion-item>
+          <ion-note *ngIf="addForm.get('name')?.invalid && addForm.get('name')?.touched">
+            {{ 'customers.nameError' | t }}
+          </ion-note>
+
+          <ion-item class="form-item">
+            <ion-label position="stacked">{{ 'customers.mobile' | t }}</ion-label>
+            <ion-input type="tel" formControlName="mobile"></ion-input>
+          </ion-item>
+          <ion-note *ngIf="addForm.get('mobile')?.invalid && addForm.get('mobile')?.touched">
+            {{ 'customers.mobileError' | t }}
+          </ion-note>
+
+          <div class="photo-upload-block">
+            <div class="photo-upload-label">{{ 'customers.uploadPhoto' | t }}</div>
+            <input type="file" accept="image/*" (change)="onPhotoSelected($event)" class="photo-file-input" />
+            <div class="photo-hint" *ngIf="photoHint()">{{ photoHint() }}</div>
+            <div class="photo-preview" *ngIf="selectedPhotoDataUrl">
+              <ion-avatar>
+                <img [src]="selectedPhotoDataUrl" alt="Customer Photo" />
+              </ion-avatar>
+              <ion-button fill="clear" size="small" color="medium" (click)="clearSelectedPhoto()">
+                {{ 'customers.changePhoto' | t }}
+              </ion-button>
+            </div>
+
+            <div class="crop-control" *ngIf="sourcePhotoDataUrl">
+              <label for="cropZoomRange">Zoom Crop</label>
+              <input
+                id="cropZoomRange"
+                type="range"
+                min="1"
+                max="2.2"
+                step="0.05"
+                [value]="cropZoom()"
+                (input)="onCropZoomInput($event)"
+              />
+            </div>
+            <ion-spinner *ngIf="isPhotoProcessing()" name="crescent"></ion-spinner>
+          </div>
+
+          <ion-button
+            (click)="addCustomer()"
+            expand="block"
+            size="large"
+            color="success"
+            [disabled]="addForm.invalid"
+            class="submit-btn"
+          >
+            {{ 'customers.addSubmit' | t }}
+          </ion-button>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal [isOpen]="isTransactionModalOpen" (willDismiss)="closeTransactionModal()">
+    <ng-template>
+      <ion-header [translucent]="true">
+        <ion-toolbar>
+          <ion-title>{{ selectedCustomer?.name || ('customers.title' | t) }} - {{ 'transactions.modalTitle' | t }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeTransactionModal()">
+              <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content>
+        <div class="transaction-customer-strip" *ngIf="selectedCustomer">
+          <div class="strip-info">
+            <ion-avatar class="strip-avatar" *ngIf="selectedCustomer.photoDataUrl; else stripDefaultAvatar">
+              <img [src]="selectedCustomer.photoDataUrl" [alt]="selectedCustomer.name" />
+            </ion-avatar>
+            <ng-template #stripDefaultAvatar>
+              <div class="strip-avatar fallback-avatar">{{ selectedCustomer.name.charAt(0) }}</div>
+            </ng-template>
+            <div class="strip-name">{{ selectedCustomer.name }}</div>
+          </div>
+          <div class="strip-balance" [ngClass]="{ 'balance-positive': selectedCustomer.balance <= 0 }">
+            {{ 'transactions.balance' | t }} {{ selectedCustomer.balance | inrCurrency }}
+          </div>
+        </div>
+
+        <form [formGroup]="transactionForm" class="form-container">
+          <ion-item class="form-item">
+            <ion-label>{{ 'transactions.type' | t }}</ion-label>
+            <ion-select formControlName="type">
+              <ion-select-option value="CREDIT">{{ 'transactions.credit' | t }} (+)</ion-select-option>
+              <ion-select-option value="PAYMENT">{{ 'transactions.payment' | t }} (-)</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item class="form-item">
+            <ion-label position="stacked">{{ 'transactions.amount' | t }}</ion-label>
+            <ion-input type="number" formControlName="amount"></ion-input>
+          </ion-item>
+          <ion-note *ngIf="transactionForm.get('amount')?.invalid && transactionForm.get('amount')?.touched">
+            {{ 'transactions.requiredAmount' | t }}
+          </ion-note>
+
+          <ion-item class="form-item">
+            <ion-label>{{ 'transactions.date' | t }}</ion-label>
+            <ion-input type="date" formControlName="date"></ion-input>
+          </ion-item>
+
+          <ion-item class="form-item">
+            <ion-label position="stacked">{{ 'transactions.note' | t }}</ion-label>
+            <ion-textarea formControlName="note"></ion-textarea>
+          </ion-item>
+
+          <ion-button
+            (click)="addTransaction()"
+            expand="block"
+            size="large"
+            [color]="transactionForm.value.type === 'PAYMENT' ? 'success' : 'warning'"
+            [disabled]="transactionForm.invalid"
+            class="submit-btn"
+          >
+            {{ 'transactions.save' | t }}
+          </ion-button>
+
+          <ion-button
+            (click)="onViewFullHistory()"
+            expand="block"
+            fill="outline"
+            color="medium"
+            class="secondary-btn"
+          >
+            {{ 'transactions.fullLedger' | t }}
+          </ion-button>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

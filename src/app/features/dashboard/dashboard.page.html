@@ -1,0 +1,85 @@
+<ion-header [translucent]="true" class="page-header route-dashboard" [class.compact]="isHeaderCompact">
+  <ion-toolbar class="fancy-toolbar route-dashboard-toolbar">
+    <div class="toolbar-content">
+      <ion-button fill="clear" class="brand-home-btn" [routerLink]="['/dashboard']">
+        <img src="assets/branding/udharpe-mark.svg" alt="Udha₹Pe" class="toolbar-logo" />
+        <div class="brand-copy">
+          <div class="brand-title">{{ 'dashboard.title' | t }}</div>
+          <div class="brand-subtitle">Aasaan Udhar. Turant Pay.</div>
+        </div>
+      </ion-button>
+
+      <div class="header-actions">
+        <ion-button fill="clear" class="theme-button" (click)="theme.toggleTheme()" [title]="'theme.toggle' | t">
+          <ion-icon [name]="theme.isDark() ? 'sunny-outline' : 'moon-outline'"></ion-icon>
+        </ion-button>
+        <app-language-picker></app-language-picker>
+      </div>
+    </div>
+
+    <div class="stats-strip" [class.compact]="isHeaderCompact">
+      <div class="stat-pill">
+        <span class="pill-label">{{ 'dashboard.totalCustomers' | t }}</span>
+        <span class="pill-value">{{ totalCustomers }}</span>
+      </div>
+      <div class="stat-pill accent-pill">
+        <span class="pill-label">{{ 'dashboard.totalUdhar' | t }}</span>
+        <span class="pill-value">{{ totalUdhar | inrCurrency }}</span>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" [scrollEvents]="true" (ionScroll)="onContentScroll($event)">
+
+  <div class="dashboard-container">
+    <div class="brand-panel">
+      <img src="assets/branding/udharpe-logo.svg" alt="Udha₹Pe" class="brand-logo" />
+    </div>
+
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <div class="stat-label">{{ 'dashboard.totalCustomers' | t }}</div>
+        <div class="stat-value">{{ totalCustomers }}</div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <div class="stat-label">{{ 'dashboard.totalUdhar' | t }}</div>
+        <div class="stat-value balance">{{ totalUdhar | inrCurrency }}</div>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="action-section">
+      <ion-button
+        [routerLink]="['/customers']"
+        expand="block"
+        size="large"
+        color="primary"
+        class="action-btn"
+      >
+        <ion-icon slot="start" name="people-outline"></ion-icon>
+        {{ 'dashboard.viewCustomers' | t }}
+      </ion-button>
+
+      <ion-button
+        [routerLink]="['/customers']"
+        [queryParams]="{ openAdd: '1' }"
+        expand="block"
+        size="large"
+        color="success"
+        class="action-btn"
+      >
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        {{ 'dashboard.addCustomer' | t }}
+      </ion-button>
+    </div>
+
+    <ion-card class="info-card">
+      <ion-card-content>
+        <p class="info-text">{{ 'dashboard.info' | t }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

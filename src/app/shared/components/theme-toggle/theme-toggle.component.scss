@@ -1,0 +1,8 @@
+.theme-btn {
+  margin: 0;
+  --color: #334155;
+}
+
+:host-context(body.app-dark) .theme-btn {
+  --color: #f8fafc;
+}

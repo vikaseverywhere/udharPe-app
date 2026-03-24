@@ -1,0 +1,26 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="45%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 160) rotate(32) scale(380 280)">
+      <stop stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(930 210) rotate(148) scale(360 260)">
+      <stop stop-color="#34D399" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#orb1)"/>
+  <rect width="1200" height="900" fill="url(#orb2)"/>
+  <g opacity="0.16" stroke="#1E40AF" stroke-width="1">
+    <path d="M0 120C120 80 240 80 360 120C480 160 600 160 720 120C840 80 960 80 1080 120C1140 140 1170 150 1200 160"/>
+    <path d="M0 260C120 220 240 220 360 260C480 300 600 300 720 260C840 220 960 220 1080 260C1140 280 1170 290 1200 300"/>
+    <path d="M0 400C120 360 240 360 360 400C480 440 600 440 720 400C840 360 960 360 1080 400C1140 420 1170 430 1200 440"/>
+    <path d="M0 540C120 500 240 500 360 540C480 580 600 580 720 540C840 500 960 500 1080 540C1140 560 1170 570 1200 580"/>
+  </g>
+</svg>
